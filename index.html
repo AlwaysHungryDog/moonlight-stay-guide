@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Moonlight Stay 체크인 안내 페이지입니다. 주소, 공항 교통, 서울역 15번 출구 길찾기, 출입 안내, 가전 사용법과 이용 규칙을 확인할 수 있습니다.">
+  <meta name="color-scheme" content="dark">
+  <title>Moonlight Stay 체크인 안내</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="sr-only" data-i18n="skip_link">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <a href="#top" class="brand-link">Moonlight Stay</a>
+        <span class="brand-sub" data-i18n="brand_sub">Guest Guide</span>
+      </div>
+      <nav class="lang-switcher" aria-label="언어 선택" data-i18n-aria="lang_nav_aria">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow" data-i18n="hero_eyebrow">체크인 및 숙소 이용 안내</p>
+      <h1 id="hero-title" class="hero-title">Moonlight Stay</h1>
+      <p class="hero-desc" data-i18n="hero_desc">서울역 15번 출구 기준 오시는 길과 출입 안내, Wi-Fi, 가전 사용법, 분리수거 및 숙소 이용 규칙을 한눈에 정리했습니다.</p>
+
+      <div class="quick-facts">
+        <div class="fact-box">
+          <span class="fact-label" data-i18n="fact_checkin_label">체크인</span>
+          <span class="fact-value" data-i18n="fact_checkin_val">15:00 이후</span>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label" data-i18n="fact_luggage_label">짐 보관</span>
+          <span class="fact-value" data-i18n="fact_luggage_val">13:00부터</span>
+        </div>
+        <div class="fact-box">
+          <span class="fact-label" data-i18n="fact_checkout_label">체크아웃</span>
+          <span class="fact-value" data-i18n="fact_checkout_val">11:00 이전</span>
+        </div>
+      </div>
+    </section>
+
+    <nav id="toc" class="toc" aria-label="섹션 목차" data-i18n-aria="toc_aria">
+      <p class="toc-label" data-i18n="toc_label">목차</p>
+      <div class="toc-grid">
+        <a class="toc-link" href="#info"><span class="toc-num">01</span><span data-i18n="nav_info">기본 정보</span></a>
+        <a class="toc-link" href="#airport"><span class="toc-num">02</span><span data-i18n="nav_airport">공항 교통</span></a>
+        <a class="toc-link" href="#directions"><span class="toc-num">03</span><span data-i18n="nav_directions">오시는 길</span></a>
+        <a class="toc-link" href="#access"><span class="toc-num">04</span><span data-i18n="nav_access">출입 안내</span></a>
+        <a class="toc-link" href="#wifi"><span class="toc-num">05</span><span data-i18n="nav_wifi">Wi-Fi</span></a>
+        <a class="toc-link" href="#appliances"><span class="toc-num">06</span><span data-i18n="nav_appliances">가전 사용</span></a>
+        <a class="toc-link" href="#waste"><span class="toc-num">07</span><span data-i18n="nav_waste">분리수거</span></a>
+        <a class="toc-link" href="#rules"><span class="toc-num">08</span><span data-i18n="nav_rules">이용 규칙</span></a>
+      </div>
+    </nav>
+
+    <!-- 01. 기본 정보 -->
+    <section id="info" class="guide-section" aria-labelledby="info-title">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <h2 id="info-title" class="section-title" data-i18n="info_title">기본 정보</h2>
+        <p class="section-lead" data-i18n="info_lead">숙소 주소와 지도 링크, 체크인 및 체크아웃 시간 안내입니다.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <div class="field-group">
+            <span class="field-label" data-i18n="addr_ko_label">국문 주소 (택시 제시용)</span>
+            <div class="copy-row">
+              <p class="field-value" id="addr-ko-text">서울특별시 용산구 청파로83길 <span class="nowrap">25-15</span> (서계동)</p>
+              <button type="button" class="btn-outline btn-copy" data-copy="서울특별시 용산구 청파로83길 25-15 (서계동)" data-i18n="btn_copy">복사</button>
+            </div>
+            <p class="field-note" data-i18n="taxi_tip">※ 택시를 타실 때 위 한국어 주소를 기사님께 보여 주세요.</p>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-i18n="addr_en_label">영문 주소</span>
+            <div class="copy-row">
+              <p class="field-value" id="addr-en-text">25-15, Cheongpa-ro 83-gil, Yongsan-gu, Seoul, Republic of Korea</p>
+              <button type="button" class="btn-outline btn-copy" data-copy="25-15, Cheongpa-ro 83-gil, Yongsan-gu, Seoul, Republic of Korea" data-i18n="btn_copy">복사</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" data-i18n="map_links_label">지도 바로가기</span>
+            <div class="btn-row">
+              <a href="https://maps.app.goo.gl/EBSCjrPBP6TkyahZ8" target="_blank" rel="noopener noreferrer" class="btn-outline btn-teal" data-i18n="btn_google_map">Google Map 열기</a>
+              <a href="https://naver.me/FHlb9TAT" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btn_naver_map">Naver Map 열기</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-figure">
+          <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/location-map.jpg" alt="서울역과 Moonlight Stay 주변 약도" data-i18n-alt="alt_location_map">
+          </button>
+          <figcaption class="photo-caption" data-i18n="cap_location_map">서울역 서부 방면 위치 약도 (사진을 누르면 확대됩니다) ※ 15번 출구 기준 1~10단계 사진을 따라 이동하세요.</figcaption>
+        </figure>
+      </div>
+
+      <div class="schedule-list">
+        <div class="schedule-item">
+          <div class="schedule-head">
+            <span class="schedule-name" data-i18n="sched_checkin_name">체크인</span>
+            <span class="schedule-time" data-i18n="sched_checkin_time">15:00 이후</span>
+          </div>
+          <p class="schedule-note" data-i18n="sched_checkin_note">숙소가 일찍 준비되면 별도로 안내해 드립니다.</p>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-head">
+            <span class="schedule-name" data-i18n="sched_luggage_name">짐 보관</span>
+            <span class="schedule-time" data-i18n="sched_luggage_time">13:00부터</span>
+          </div>
+          <p class="schedule-note" data-i18n="sched_luggage_note">짐을 미리 두고 싶다면 오후 1시부터 숙소에 보관할 수 있습니다.</p>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-head">
+            <span class="schedule-name" data-i18n="sched_checkout_name">체크아웃</span>
+            <span class="schedule-time" data-i18n="sched_checkout_time">11:00 이전</span>
+          </div>
+          <p class="schedule-note" data-i18n="sched_checkout_note">당일 다음 숙박객 체크인이 예정되어 있어 퇴실 연장은 불가합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. 인천공항 -> 서울역 교통 -->
+    <section id="airport" class="guide-section" aria-labelledby="airport-title">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <h2 id="airport-title" class="section-title" data-i18n="airport_title">인천공항에서 서울역 가는 방법</h2>
+        <p class="section-lead" data-i18n="airport_lead">인천국제공항 터미널 1·2에서 서울역까지 이동할 수 있는 교통 수단 4가지입니다.</p>
+      </div>
+
+      <div class="transport-grid">
+        <article class="transport-card">
+          <div class="transport-head">
+            <h3 class="transport-title" data-i18n="tr1_title">AREX 직통열차</h3>
+            <span class="transport-num">01</span>
+          </div>
+          <div class="transport-meta">
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_time_label">소요 시간</span>
+              <span class="meta-cell-value" data-i18n="tr1_time">40~50분</span>
+            </div>
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_fare_label">요금</span>
+              <span class="meta-cell-value" data-i18n="tr1_fare">11,000원 (USD $8)</span>
+            </div>
+          </div>
+          <p class="transport-extra" data-i18n="tr1_note">인천공항 터미널 1·2에서 서울역까지 정차 없이 이동합니다.</p>
+          <div class="transport-action">
+            <a href="https://www.arex.or.kr/main.do#" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btn_arex">AREX 공식 사이트</a>
+          </div>
+        </article>
+
+        <article class="transport-card">
+          <div class="transport-head">
+            <h3 class="transport-title" data-i18n="tr2_title">AREX 일반열차</h3>
+            <span class="transport-num">02</span>
+          </div>
+          <div class="transport-meta">
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_time_label">소요 시간</span>
+              <span class="meta-cell-value" data-i18n="tr2_time">60~70분</span>
+            </div>
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_fare_label">요금</span>
+              <span class="meta-cell-value" data-i18n="tr2_fare">5,000원 (USD $3.5)</span>
+            </div>
+          </div>
+          <p class="transport-extra" data-i18n="tr2_note">인천공항 터미널 1·2에서 모든 역을 거쳐 서울역으로 이동합니다.</p>
+          <div class="transport-action">
+            <a href="https://www.arex.or.kr/main.do#" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btn_arex">AREX 공식 사이트</a>
+          </div>
+        </article>
+
+        <article class="transport-card">
+          <div class="transport-head">
+            <h3 class="transport-title" data-i18n="tr3_title">공항리무진 버스 6001번</h3>
+            <span class="transport-num">03</span>
+          </div>
+          <div class="transport-meta">
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_time_label">소요 시간</span>
+              <span class="meta-cell-value" data-i18n="tr3_time">60~80분</span>
+            </div>
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_fare_label">요금</span>
+              <span class="meta-cell-value" data-i18n="tr3_fare">17,000원 (USD $12~13)</span>
+            </div>
+          </div>
+          <p class="transport-extra" data-i18n="tr3_note">버스 번호 6001번을 타고 서울역 정류장에서 내립니다.</p>
+          <div class="transport-action">
+            <a href="https://www.airportlimousine.co.kr/en/sub/sub01.php" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btn_bus">공항리무진 공식 사이트</a>
+          </div>
+        </article>
+
+        <article class="transport-card">
+          <div class="transport-head">
+            <h3 class="transport-title" data-i18n="tr4_title">택시</h3>
+            <span class="transport-num">04</span>
+          </div>
+          <div class="transport-meta">
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_time_label">소요 시간</span>
+              <span class="meta-cell-value" data-i18n="tr4_time">60~80분</span>
+            </div>
+            <div>
+              <span class="meta-cell-label" data-i18n="tr_fare_label">요금</span>
+              <span class="meta-cell-value" data-i18n="tr4_fare">85,000~120,000원 (USD $65~90)</span>
+            </div>
+          </div>
+          <p class="transport-extra" data-i18n="tr4_note">숙소 바로 앞까지 이동할 때는 <a href="#info" class="text-link">기본 정보의 한국어 주소</a>를 보여 주세요.</p>
+          <div class="transport-action">
+            <a href="https://www.intltaxi.co.kr" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="btn_taxi">인터내셔널 택시 사이트</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. 서울역 15번 출구 -> 오시는 길 (1~10단계) -->
+    <section id="directions" class="guide-section" aria-labelledby="directions-title">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <h2 id="directions-title" class="section-title" data-i18n="dir_title">서울역 15번 출구에서 오시는 길</h2>
+        <p class="section-lead" data-i18n="dir_lead">사진의 화살표와 점선 표시를 따라 1번부터 10번 순서대로 이동해 주세요. 각 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="steps-list">
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">01</span>
+            <h3 class="step-title" data-i18n="step1_title">서울역 15번 출구 표지판 찾기</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="01" data-lb-title-i18n="step1_title" data-lb-desc-i18n="step1_desc" data-lb-caption="01 · 서울역 15번 출구 표지판 찾기: 서울역 15번 출구를 찾아 안내 표지판을 따라 나가세요." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-01-exit15-sign.jpg" alt="서울역 내부 15번 출구 안내 표지판" data-i18n-alt="alt_dir_01">
+          </button>
+          <p class="step-desc" data-i18n="step1_desc">서울역 15번 출구를 찾아 안내 표지판을 따라 나가세요.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">02</span>
+            <h3 class="step-title" data-i18n="step2_title">에스컬레이터 타고 올라가기</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="02" data-lb-title-i18n="step2_title" data-lb-desc-i18n="step2_desc" data-lb-caption="02 · 에스컬레이터 타고 올라가기: 서울역 15번 출구로 이어지는 에스컬레이터가 보입니다. 에스컬레이터를 타고 계속 올라가세요." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-02-escalator.jpg" alt="서울역 15번 출구로 이어지는 에스컬레이터" data-i18n-alt="alt_dir_02">
+          </button>
+          <p class="step-desc" data-i18n="step2_desc">서울역 15번 출구로 이어지는 에스컬레이터가 보입니다. 에스컬레이터를 타고 계속 올라가세요.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">03</span>
+            <h3 class="step-title" data-i18n="step3_title">GS25 옆 15번 출구로 나가기</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="03" data-lb-title-i18n="step3_title" data-lb-desc-i18n="step3_desc" data-lb-caption="03 · GS25 옆 15번 출구로 나가기: 에스컬레이터를 끝까지 올라가면 15번 출구와 GS25 편의점이 보입니다. 15번 출구로 나가세요." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-03-gs25-exit15.jpg" alt="에스컬레이터 끝 GS25 편의점과 15번 출구" data-i18n-alt="alt_dir_03">
+          </button>
+          <p class="step-desc" data-i18n="step3_desc">에스컬레이터를 끝까지 올라가면 15번 출구와 GS25 편의점이 보입니다. 15번 출구로 나가세요.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">04</span>
+            <h3 class="step-title" data-i18n="step4_title">외부 화살표 방향 따라 이동</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="04" data-lb-title-i18n="step4_title" data-lb-desc-i18n="step4_desc" data-lb-caption="04 · 외부 화살표 방향 따라 이동: 15번 출구 표지판이 보입니다. 사진 속 화살표 방향을 따라 광장을 지나 끝쪽에 있는 작은 횡단보도를 건너세요." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-04-exit15-outside.jpg" alt="15번 출구 밖 광장과 작은 횡단보도 이동 화살표" data-i18n-alt="alt_dir_04">
+          </button>
+          <p class="step-desc" data-i18n="step4_desc">15번 출구 표지판이 보입니다. 사진 속 화살표 방향을 따라 광장을 지나 끝쪽에 있는 작은 횡단보도를 건너세요.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">05</span>
+            <h3 class="step-title" data-i18n="step5_title">큰길 횡단보도 건너 왼쪽으로 이동</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="05" data-lb-title-i18n="step5_title" data-lb-desc-i18n="step5_desc" data-lb-caption="05 · 큰길 횡단보도 건너 왼쪽으로 이동: 큰길 횡단보도 뒤에 빨간색 건물이 보입니다. 횡단보도를 건넌 뒤 왼쪽으로 계속 걸어가세요." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-05-crosswalk.jpg" alt="빨간색 건물 앞 큰길 횡단보도와 왼쪽 이동 화살표" data-i18n-alt="alt_dir_05">
+          </button>
+          <p class="step-desc" data-i18n="step5_desc">큰길 횡단보도 뒤에 빨간색 건물이 보입니다. 횡단보도를 건넌 뒤 왼쪽으로 계속 걸어가세요.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">06</span>
+            <h3 class="step-title" data-i18n="step6_title">Lotte Rent-a-Car에서 우회전</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="06" data-lb-title-i18n="step6_title" data-lb-desc-i18n="step6_desc" data-lb-caption="06 · Lotte Rent-a-Car에서 우회전: 하얀색 건물(Lotte Rent-a-Car)이 보이면 우회전해서 안쪽으로 들어가세요. 계속 걸으면 모퉁이에 CAFE GIO가 보입니다." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-06-lotte-corner.jpg" alt="하얀색 Lotte Rent-a-Car 건물 우회전 골목과 모퉁이 CAFE GIO" data-i18n-alt="alt_dir_06">
+          </button>
+          <p class="step-desc" data-i18n="step6_desc">하얀색 건물(Lotte Rent-a-Car)이 보이면 우회전해서 안쪽으로 들어가세요. 계속 걸으면 모퉁이에 CAFE GIO가 보입니다.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">07</span>
+            <h3 class="step-title" data-i18n="step7_title">CAFE GIO에서 좌회전 후 직진</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="07" data-lb-title-i18n="step7_title" data-lb-desc-i18n="step7_desc" data-lb-caption="07 · CAFE GIO에서 좌회전 후 직진: CAFE GIO가 보이면 좌회전해 길을 따라 올라가세요. 오른쪽 사진 같은 건물들이 보이면 가운데 하얀색 건물을 향해 직진합니다." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-07-cafe-gio.jpg" alt="CAFE GIO 모퉁이 좌회전 길과 정면 하얀색 건물 방향 화살표" data-i18n-alt="alt_dir_07">
+          </button>
+          <p class="step-desc" data-i18n="step7_desc">CAFE GIO가 보이면 좌회전해 길을 따라 올라가세요. 오른쪽 사진 같은 건물들이 보이면 가운데 하얀색 건물을 향해 직진합니다.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">08</span>
+            <h3 class="step-title" data-i18n="step8_title">언덕길 따라 조금 더 올라가기</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="08" data-lb-title-i18n="step8_title" data-lb-desc-i18n="step8_desc" data-lb-caption="08 · 언덕길 따라 조금 더 올라가기: 거의 다 왔습니다. 왼쪽 사진 건물 왼쪽의 좁은 언덕길(화살표 방향)로 올라간 뒤 오른쪽 사진의 화살표를 따라 조금만 더 올라가세요. 길이 약간 오르막이지만 어렵지 않습니다." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-08-hill-up.jpg" alt="언덕길을 따라 올라가는 화살표 표시 사진 두 장" data-i18n-alt="alt_dir_08">
+          </button>
+          <p class="step-desc" data-i18n="step8_desc">거의 다 왔습니다. 왼쪽 사진 건물 왼쪽의 좁은 언덕길(화살표 방향)로 올라간 뒤 오른쪽 사진의 화살표를 따라 조금만 더 올라가세요. 길이 약간 오르막이지만 어렵지 않습니다.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">09</span>
+            <h3 class="step-title" data-i18n="step9_title">은색 문 집과 파란색 문 집 지나가기</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-lb-step="09" data-lb-title-i18n="step9_title" data-lb-desc-i18n="step9_desc" data-lb-caption="09 · 은색 문 집과 파란색 문 집 지나가기: 언덕 끝에 도착하면 왼쪽 사진 같은 은색 문 집(주소 번호: 35)이 보입니다. 왼쪽 사진에 빨간 X 표시가 된 이웃집 문들을 지나 우회전하면 좁은 골목 왼쪽에 파란색 문 집이 있습니다. 파란색 문 집을 왼쪽에 두고 지나쳐 좁은 골목 안쪽으로 세 걸음 더 직진하세요." data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-09-wrong-doors.jpg" alt="들어가지 말아야 할 은색 문 집과 파란색 문 집에 빨간 X 표시" data-i18n-alt="alt_dir_09">
+          </button>
+          <p class="step-desc" data-i18n="step9_desc">언덕 끝에 도착하면 왼쪽 사진 같은 은색 문 집(주소 번호: 35)이 보입니다. 왼쪽 사진에 빨간 X 표시가 된 이웃집 문들을 지나 우회전하면 좁은 골목 왼쪽에 파란색 문 집이 있습니다. 파란색 문 집을 왼쪽에 두고 지나쳐 좁은 골목 안쪽으로 세 걸음 더 직진하세요.</p>
+          <div class="callout callout-warn" data-i18n="step9_warn">※ 왼쪽 사진의 빨간 X 이웃집 문들(은색 문 집 포함)과 파란색 문 집은 모두 숙소가 아닙니다. 들어가지 않도록 주의해 주세요.</div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-badge">10</span>
+            <h3 class="step-title" data-i18n="step10_title">Moonlight Stay 도착</h3>
+          </div>
+          <div class="photo-grid-2">
+            <figure class="photo-figure">
+              <button type="button" class="photo-trigger" data-lightbox data-lb-step="10" data-lb-title-i18n="step10_title" data-lb-desc-i18n="cap_dir_10a" data-lb-caption="10 · Moonlight Stay 도착: 파란 주소판(25-15)과 검은 대문 외관 (노란 점선 표시, 간판은 바로 왼쪽에 있으며 오른쪽 사진 참고)" data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+                <img src="assets/dir-10a-entrance-view.jpg" alt="Moonlight Stay 대문 정면과 노란 점선 표시" data-i18n-alt="alt_dir_10a">
+              </button>
+              <figcaption class="photo-caption" data-i18n="cap_dir_10a">파란 주소판(25-15)과 검은 대문 외관 (노란 점선 표시, 간판은 바로 왼쪽에 있으며 오른쪽 사진 참고)</figcaption>
+            </figure>
+            <figure class="photo-figure">
+              <button type="button" class="photo-trigger" data-lightbox data-lb-step="10" data-lb-title-i18n="step10_title" data-lb-desc-i18n="cap_dir_10b" data-lb-caption="10 · Moonlight Stay 도착: 주소 번호 25-15와 Moonlight Stay 간판" data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+                <img src="assets/dir-10b-address-sign.jpg" alt="주소 번호 25-15와 Moonlight Stay 검은 간판" data-i18n-alt="alt_dir_10b">
+              </button>
+              <figcaption class="photo-caption" data-i18n="cap_dir_10b">주소 번호 25-15와 Moonlight Stay 간판</figcaption>
+            </figure>
+          </div>
+          <p class="step-desc" data-i18n="step10_desc">Moonlight Stay에 도착했습니다. 주소 번호 25-15가 적힌 Moonlight Stay 간판을 찾으셨다면 정확하게 오신 것입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. 출입 안내 (11~12단계) -->
+    <section id="access" class="guide-section" aria-labelledby="access-title">
+      <div class="section-head">
+        <span class="section-index">04</span>
+        <h2 id="access-title" class="section-title" data-i18n="access_title">출입 안내</h2>
+        <p class="section-lead" data-i18n="access_lead">보안을 위해 대문과 2차 현관 비밀번호는 체크인 당일에 별도로 안내해 드립니다.</p>
+      </div>
+
+      <div class="access-grid">
+        <article class="access-card">
+          <div class="step-head" style="margin-bottom: 0;">
+            <span class="step-badge">11</span>
+            <h3 class="step-title" data-i18n="step11_title">대문 (1차 출입문)</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-11-main-gate.jpg" alt="대문 도어락 위치에 빨간 점선 원이 표시된 사진" data-i18n-alt="alt_dir_11">
+          </button>
+          <p class="step-desc" style="margin-top: 0;" data-i18n="step11_desc">도어락을 터치해 소리가 나면 대문 비밀번호를 입력해 문을 엽니다.</p>
+          <div class="access-pin-box">
+            <span class="access-pin-label" data-i18n="pin1_label">대문 비밀번호</span>
+            <p class="access-pin-value" data-i18n="pin_notice">체크인 당일 별도 안내</p>
+          </div>
+          <div class="callout callout-warn" style="margin-top: 0;" data-i18n="step11_warn">※ 옆집에 이웃이 살고 있으니 집에 들어가실 때 소음이 나지 않도록 주의해 주세요.</div>
+          <div class="callout callout-rain" style="margin-top: 0;">
+            <span data-i18n="rain_cover_link_note">※ 비밀번호를 입력하기 전에 바깥 플라스틱 커버를 열어 두고, 출입하거나 대문을 닫을 때는 안팎 플라스틱 커버를 꼭 닫아 주세요.</span>
+            <a href="#rule-rain-cover" class="callout-link" data-i18n="rain_cover_link_cta">우천 커버 안내 보기</a>
+          </div>
+        </article>
+
+        <article class="access-card">
+          <div class="step-head" style="margin-bottom: 0;">
+            <span class="step-badge">12</span>
+            <h3 class="step-title" data-i18n="step12_title">현관 (2차 출입문)</h3>
+          </div>
+          <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/dir-12-inner-door.jpg" alt="어두운 회색 2차 현관문 도어락 위치에 빨간 점선 원이 표시된 사진" data-i18n-alt="alt_dir_12">
+          </button>
+          <p class="step-desc" style="margin-top: 0;" data-i18n="step12_desc">도어락을 터치해 소리가 나면 두 번째 비밀번호를 입력해 문을 엽니다.</p>
+          <div class="access-pin-box">
+            <span class="access-pin-label" data-i18n="pin2_label">2차 현관 비밀번호</span>
+            <p class="access-pin-value" data-i18n="pin_notice">체크인 당일 별도 안내</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05. 무료 Wi-Fi -->
+    <section id="wifi" class="guide-section" aria-labelledby="wifi-title">
+      <div class="section-head">
+        <span class="section-index">05</span>
+        <h2 id="wifi-title" class="section-title" data-i18n="wifi_title">무료 Wi-Fi</h2>
+        <p class="section-lead" data-i18n="wifi_lead">복사 버튼을 눌러 아이디와 비밀번호를 바로 입력할 수 있습니다.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <div class="field-group">
+            <span class="field-label">ID (SSID)</span>
+            <div class="copy-row">
+              <p class="field-value mono">SO070VOIPB845</p>
+              <button type="button" class="btn-outline btn-copy" data-copy="SO070VOIPB845" data-i18n="btn_copy">복사</button>
+            </div>
+            <p class="field-note" data-i18n="wifi_ip_note">※ 공유기 실물 스티커에는 IP로 적혀 있습니다.</p>
+          </div>
+          <div class="field-group">
+            <span class="field-label">PW</span>
+            <div class="copy-row">
+              <p class="field-value mono">726324B844</p>
+              <button type="button" class="btn-outline btn-copy" data-copy="726324B844" data-i18n="btn_copy">복사</button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-figure">
+          <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/manual-wifi-router.jpg" alt="무료 Wi-Fi 공유기 ID와 PW 스티커 사진" data-i18n-alt="alt_wifi">
+          </button>
+          <figcaption class="photo-caption" data-i18n="cap_wifi">실내 Wi-Fi 공유기 정보 스티커</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06. 가전 사용 안내 -->
+    <section id="appliances" class="guide-section" aria-labelledby="appliances-title">
+      <div class="section-head">
+        <span class="section-index">06</span>
+        <h2 id="appliances-title" class="section-title" data-i18n="app_title">가전 사용 안내</h2>
+        <p class="section-lead" data-i18n="app_lead">필요한 가전을 선택해 바로 확인하세요.</p>
+      </div>
+
+      <div class="sub-nav">
+        <a href="#boiler" class="sub-nav-link" data-i18n="sub_boiler">보일러·온수</a>
+        <a href="#ac" class="sub-nav-link" data-i18n="sub_ac">에어컨</a>
+        <a href="#tv" class="sub-nav-link" data-i18n="sub_tv">TV·셋톱박스</a>
+        <a href="#induction" class="sub-nav-link" data-i18n="sub_induction">인덕션</a>
+        <a href="#laundry" class="sub-nav-link" data-i18n="sub_laundry">세탁기</a>
+      </div>
+
+      <!-- 6.1 보일러·온수 -->
+      <article id="boiler" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">6.1</span><span data-i18n="boiler_title">보일러 및 온수</span></h3>
+        <div class="appliance-split">
+          <figure class="photo-figure appliance-media">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-boiler.jpg" alt="SiHAS 보일러 조절기 버튼에 색상별 점선 원이 표시된 사진" data-i18n-alt="alt_boiler">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_boiler">✓ 슈퍼싱글 침대가 있는 방 벽면에 조절기가 있습니다.</figcaption>
+          </figure>
+          <div>
+            <ul class="legend-list">
+              <li class="legend-item">
+                <span class="legend-swatch swatch-navy" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="boiler_leg_power"><strong>전원 켜기/끄기</strong> (오른쪽 아래 전원 버튼)</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-slate" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="boiler_leg_temp"><strong>온도 표시</strong> 왼쪽은 현재 온도(현재온도), 오른쪽 점선 원은 희망 온도(설정온도)입니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-purple" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="boiler_leg_updown"><strong>온도 조절</strong> 가운데 올림(▲)과 내림(▼) 버튼을 눌러 조절합니다. 겨울철 권장 온도는 27°C입니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-green" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="boiler_leg_heat"><strong>난방 기능 (실내난방)</strong> 버튼을 눌러 불이 켜지면 실내 난방이 작동합니다. 여름철에는 사용하지 않습니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-pink" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="boiler_leg_hot"><strong>온수 전용 (온수전용)</strong> 불이 켜지면 온수만 나옵니다. 여름철에만 이 기능을 사용하세요.</div>
+              </li>
+            </ul>
+            <div class="callout callout-warn">
+              <ul class="callout-list">
+                <li data-i18n="boiler_warn_1">※ 설명된 버튼 외 다른 버튼은 절대 누르지 마세요.</li>
+                <li data-i18n="boiler_warn_2">※ 외출할 때는 난방을 꺼 주세요. 단, 겨울철 외출 시에는 동파 방지를 위해 난방을 켜 두고 20°C로 설정해 주세요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6.2 에어컨 -->
+      <article id="ac" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">6.2</span><span data-i18n="ac_title">에어컨 (A/C)</span></h3>
+        <div class="appliance-split">
+          <figure class="photo-figure appliance-media">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-ac-remote.jpg" alt="LG WHISEN 에어컨 리모컨 버튼에 색상별 점선 원이 표시된 사진" data-i18n-alt="alt_ac">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_ac">✓ 에어컨 리모컨은 선반 위에 있습니다.</figcaption>
+          </figure>
+          <div>
+            <ul class="legend-list">
+              <li class="legend-item">
+                <span class="legend-swatch swatch-yellow" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="ac_leg_power"><strong>전원 켜기/끄기</strong> 주황색 전원 버튼을 눌러 켜고 끕니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-blue" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="ac_leg_temp"><strong>온도 조절 (온도조절 ▲/▼)</strong> 가운데 위·아래 화살표 버튼으로 온도를 맞춥니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-pink" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="ac_leg_wind"><strong>바람 세기 (바람세기)</strong> 바람세기 버튼으로 세기를 조절합니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-lime" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="ac_leg_mode"><strong>바람 방향 모드</strong> 안내 표시는 간접 바람 (간접바람) 버튼에 있고 바로 아래에 상하 바람 (상하바람) 버튼도 있습니다.</div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-swatch swatch-purple" aria-hidden="true"></span>
+                <div class="legend-body" data-i18n="ac_leg_desired"><strong>희망 온도 (희망)</strong> 화면 상단에 설정된 온도가 표시됩니다.</div>
+              </li>
+            </ul>
+            <div class="callout callout-warn" data-i18n="ac_warn">※ 외출할 때는 에어컨 전원을 반드시 꺼 주세요.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6.3 TV·셋톱박스 -->
+      <article id="tv" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">6.3</span><span data-i18n="tv_title">TV 및 셋톱박스</span></h3>
+        <div class="photo-grid-3">
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-tv-remote.jpg" alt="TV 리모컨 전원 버튼에 분홍 점선 표시" data-i18n-alt="alt_tv_1">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_tv_1">① 리모컨 전원 버튼</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-tv-green-lights.jpg" alt="셋톱박스 앞면 초록 불 3개에 분홍 점선 표시" data-i18n-alt="alt_tv_2">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_tv_2">② 초록 불 3개 (정상 작동)</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-tv-reboot.jpg" alt="셋톱박스 뒷면 전원 버튼에 분홍 점선 표시" data-i18n-alt="alt_tv_3">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_tv_3">③ 셋톱박스 뒷면 재부팅 버튼</figcaption>
+          </figure>
+        </div>
+        <ul class="clean-list">
+          <li data-i18n="tv_li_1">TV 리모컨의 전원 버튼을 눌러 전원을 켭니다.</li>
+          <li data-i18n="tv_li_2">가운데 사진처럼 셋톱박스에 <strong>초록 불 3개</strong>가 켜져 있으면 정상 작동 중입니다.</li>
+          <li data-i18n="tv_li_3">TV 화면이 나오지 않으면 셋톱박스 뒷면 전원 버튼을 눌러 재부팅해 주세요.</li>
+        </ul>
+      </article>
+
+      <!-- 6.4 인덕션 (핫플레이트) -->
+      <article id="induction" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">6.4</span><span data-i18n="ind_title">인덕션 (핫플레이트)</span></h3>
+        <div class="photo-grid-3">
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-induction-power.jpg" alt="인덕션 전원 버튼 위치에 노란 점선 원 표시" data-i18n-alt="alt_ind_1">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_ind_1">① 전원 버튼 켜기/끄기</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-induction-heat.jpg" alt="인덕션 화력 조절 플러스 버튼에 파란 점선 원 표시" data-i18n-alt="alt_ind_2">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_ind_2">② + 버튼으로 화력 조절</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-induction-no-items.jpg" alt="인덕션 위 종이가방에 빨간 금지 표시" data-i18n-alt="alt_ind_3">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_ind_3">③ 위 물건 적치 금지</figcaption>
+          </figure>
+        </div>
+        <ul class="clean-list">
+          <li data-i18n="ind_li_1">전원을 켠 뒤 "+" 버튼으로 화력을 조절합니다.</li>
+          <li data-i18n="ind_li_2">사용 후에는 반드시 전원을 꺼 주세요.</li>
+        </ul>
+        <div class="callout callout-strong">
+          <ul class="callout-list">
+            <li data-i18n="ind_warn_1">※ 화재 위험이 있으니 사용 후 전원을 꼭 꺼 주세요.</li>
+            <li data-i18n="ind_warn_2">※ 인덕션 위에 물건을 올려 두지 마세요. 외출 전에도 전원이 꺼져 있는지 확인해 주세요.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 6.5 세탁기 -->
+      <article id="laundry" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">6.5</span><span data-i18n="laundry_title">세탁기</span></h3>
+        <div class="photo-grid-compact">
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-laundry-power.jpg" alt="세탁기 ① 전원 버튼에 분홍 점선 표시" data-i18n-alt="alt_laundry_1">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_laundry_1">① 전원 버튼</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-laundry-mode.jpg" alt="세탁기 다이얼 ② 스피드워시 모드에 분홍 점선 표시" data-i18n-alt="alt_laundry_2">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_laundry_2">② 모드 선택 (스피드워시 위치)</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-laundry-tray.jpg" alt="세제 투입구 ③ 왼쪽 세탁 세제 칸과 ④ 오른쪽 파란 섬유유연제 칸" data-i18n-alt="alt_laundry_3">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_laundry_3">③ 세제(왼쪽) · ④ 유연제(오른쪽 파란 칸)</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-laundry-detergent.jpg" alt="싱크대 아래 비치된 세탁 세제와 섬유유연제 용기" data-i18n-alt="alt_laundry_4">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_laundry_4">세제와 섬유유연제 (싱크대 아래)</figcaption>
+          </figure>
+        </div>
+        <ul class="clean-list">
+          <li data-i18n="laundry_li_1">① 전원 버튼을 눌러 세탁기를 켭니다.</li>
+          <li data-i18n="laundry_li_2">② 레버(다이얼)를 돌려 2번 사진 위치(스피드워시 등)로 모드를 맞춥니다.</li>
+          <li data-i18n="laundry_li_3">③ 왼쪽 본세탁 칸에 세탁 세제를 넣으세요. ④ 오른쪽 파란 칸에 섬유유연제를 넣으세요. 오른쪽 아래(파란 칸 아래) 애벌세탁 칸은 사용하지 마세요.</li>
+          <li data-i18n="laundry_li_4">세탁 세제와 섬유유연제는 싱크대 아래 선반에 있습니다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 07. 쓰레기 및 분리수거 -->
+    <section id="waste" class="guide-section" aria-labelledby="waste-title">
+      <div class="section-head">
+        <span class="section-index">07</span>
+        <h2 id="waste-title" class="section-title" data-i18n="waste_title">쓰레기 및 분리수거</h2>
+        <p class="section-lead" data-i18n="waste_lead">모든 쓰레기는 집 밖에 버리지 말고 아래 정해진 위치에 모아 주세요. 체크아웃 후 청소팀이 정리합니다.</p>
+      </div>
+
+      <div class="sub-nav">
+        <a href="#waste-general" class="sub-nav-link" data-i18n="sub_general">일반쓰레기</a>
+        <a href="#waste-recycle" class="sub-nav-link" data-i18n="sub_recycle">재활용</a>
+        <a href="#waste-food" class="sub-nav-link" data-i18n="sub_food">음식물쓰레기</a>
+      </div>
+
+      <!-- 7.1 일반쓰레기 -->
+      <article id="waste-general" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">7.1</span><span data-i18n="gen_title">일반쓰레기</span></h3>
+        <div class="steps-list" style="gap: 10px; margin-bottom: 12px;">
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-waste-general-bag.jpg" alt="싱크대 아래 여분 봉투와 흰색 종량제 봉투 이중 매듭 방법" data-i18n-alt="alt_gen_1">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_gen_1">여분 봉투 위치와 가득 찬 흰색 봉투 이중 매듭 방법</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-waste-general-bin.jpg" alt="① 이중 매듭 봉투를 ② 현관 앞 일반쓰레기 수거함에 ③ 넣는 모습" data-i18n-alt="alt_gen_2">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_gen_2">① 단단히 묶기 → ② 현관 앞 수거함 → ③ 안에 넣기</figcaption>
+          </figure>
+        </div>
+        <ul class="clean-list">
+          <li data-i18n="gen_li_1">휴지통에 있는 <strong>흰색 봉투</strong>에 일반쓰레기를 모읍니다.</li>
+          <li data-i18n="gen_li_2">봉투가 가득 차면 꺼내서 <strong>이중 매듭</strong>으로 단단히 묶어 주세요.</li>
+          <li data-i18n="gen_li_3">봉투가 떨어지면 싱크대 아래 선반에 여분이 있습니다. 여분까지 없으면 근처 편의점에서 <strong>20L</strong> 종량제 봉투를 구매할 수 있습니다.</li>
+          <li data-i18n="gen_li_4">묶은 봉투는 집 현관 앞 <strong>일반쓰레기 수거함(General Waste)</strong>에 넣어 주세요.</li>
+        </ul>
+        <div class="callout callout-strong" data-i18n="gen_warn">※ 일반쓰레기는 절대 집 외부에 버리지 마세요. 현관 앞 수거함에 모아 두시면 체크아웃 후 청소팀이 처리합니다.</div>
+      </article>
+
+      <!-- 7.2 재활용 -->
+      <article id="waste-recycle" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">7.2</span><span data-i18n="rec_title">재활용</span></h3>
+        <div class="appliance-split" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px;">
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-waste-recycling-steps.jpg" alt="① 투명 봉투에 담기 ② 묶기 ③ 현관 앞·복도 재활용 수거함에 넣기" data-i18n-alt="alt_rec_1">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_rec_1">① 투명 봉투 → ② 묶기 → ③ 현관 앞·복도 재활용 수거함(Recycle / Paper)</figcaption>
+          </figure>
+        </div>
+        <div class="info-grid">
+          <div>
+            <ul class="clean-list" style="margin-top: 0;">
+              <li data-i18n="rec_li_1">재활용품은 <strong>투명 봉투</strong>에 담아 모아 주세요.</li>
+              <li data-i18n="rec_li_2">플라스틱 용기와 캔은 부피가 줄어들도록 <strong>압축</strong>해 주세요.</li>
+              <li data-i18n="rec_li_3">종이 박스는 <strong>분해해서 접은 뒤</strong> 오른쪽 <strong>Paper</strong> 수거함에 넣어 주세요.</li>
+              <li data-i18n="rec_li_4">현관 앞·복도에 있는 <strong>재활용 수거함</strong>에 구분해 넣어 주세요. (플라스틱·캔: 왼쪽 <strong>Recycle</strong> / 접은 종이박스: 오른쪽 <strong>Paper</strong>)</li>
+            </ul>
+            <div class="callout callout-strong" data-i18n="rec_warn">※ 재활용품을 집 외부에 절대 두지 마세요. 복도·현관 앞 재활용 수거함에 넣어 주시면 체크아웃 후 저희가 분리 배출합니다.</div>
+          </div>
+          <figure class="photo-figure" style="max-width: 240px;">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-waste-recycling-no-outside.jpg" alt="외부에 쌓아 둔 종이 박스에 빨간 금지 표시" data-i18n-alt="alt_rec_2">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_rec_2">외부 적치 금지 예시</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 7.3 음식물쓰레기 -->
+      <article id="waste-food" class="sub-block card">
+        <h3 class="sub-title"><span class="sub-tag">7.3</span><span data-i18n="food_title">음식물쓰레기</span></h3>
+        <figure class="photo-figure" style="margin-bottom: 12px;">
+          <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/manual-waste-food.jpg" alt="① 싱크대 거름망 꺼내기 ② 검은 봉투에 비우기 ③ 이중 매듭으로 묶기" data-i18n-alt="alt_food">
+          </button>
+          <figcaption class="photo-caption" data-i18n="cap_food">① 거름망 꺼내기 → ② 검은 봉투에 비우기 → ③ 이중 매듭 후 싱크대 보관</figcaption>
+        </figure>
+        <ul class="clean-list">
+          <li data-i18n="food_li_1">음식물쓰레기 전용으로 <strong>검은 봉투</strong>를 사용해 주세요.</li>
+          <li data-i18n="food_li_2">싱크대 음식물 거름망을 꺼내 내용물을 검은 봉투에 모두 비웁니다.</li>
+          <li data-i18n="food_li_3">검은 봉투를 <strong>이중 매듭</strong>으로 단단히 묶어 <strong>싱크대 안</strong>에 넣어 두세요.</li>
+        </ul>
+        <div class="callout callout-strong" data-i18n="food_warn">※ 음식물쓰레기는 절대 집 밖에 버리지 마세요. 체크아웃 후 청소팀이 모두 처리합니다.</div>
+      </article>
+    </section>
+
+    <!-- 08. 숙소 이용 규칙 -->
+    <section id="rules" class="guide-section" aria-labelledby="rules-title">
+      <div class="section-head">
+        <span class="section-index">08</span>
+        <h2 id="rules-title" class="section-title" data-i18n="rules_title">숙소 이용 규칙 ★</h2>
+        <p class="section-lead" data-i18n="rules_lead">모든 시설과 비품을 소중히 사용해 주세요. 주요 수칙을 꼭 지켜 주시기 바랍니다.</p>
+      </div>
+
+      <!-- 우천 커버 -->
+      <article id="rule-rain-cover" class="sub-block card">
+        <h3 class="sub-title" data-i18n="rain_title">외부 대문 우천 커버 닫기</h3>
+        <div class="steps-list" style="gap: 10px; margin-bottom: 12px;">
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-rain-cover-check.jpg" alt="외부 대문 플라스틱 우천 커버를 닫은 모습과 열어 둔 모습(빨간 금지 표시)" data-i18n-alt="alt_rain_1">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_rain_1">올바른 상태(왼쪽)와 열어 둔 위험 상태(오른쪽)</figcaption>
+          </figure>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-rain-cover-steps.jpg" alt="①②③ 외부 대문 도어락 우천 커버를 닫는 순서" data-i18n-alt="alt_rain_2">
+            </button>
+            <figcaption class="photo-caption" data-i18n="cap_rain_2">① 커버 열기 → ② 출입 → ③ 반드시 커버 닫기</figcaption>
+          </figure>
+        </div>
+        <p class="step-desc" style="margin-top: 0;" data-i18n="rain_desc">외출할 때 문이 제대로 닫혔는지 확인하세요. 외부 대문을 열고 닫을 때는 플라스틱 우천 커버를 반드시 닫아 주세요.</p>
+        <div class="callout callout-strong" data-i18n="rain_warn">※ 우천 커버를 열어 둔 채 문을 닫으면 문이 닫히지 않고 파손 위험이 있습니다.</div>
+      </article>
+
+      <!-- 실내 신발 탈의 & 물티슈 금지 -->
+      <div class="photo-grid-2" style="margin-bottom: 16px;">
+        <article class="card" style="margin-bottom: 0;">
+          <h3 class="sub-title" style="font-size: 18px;" data-i18n="slipper_title">실내 신발·슬리퍼 탈의</h3>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-rule-no-slippers.jpg" alt="실내 바닥 위 슬리퍼에 빨간 금지 표시" data-i18n-alt="alt_slipper">
+            </button>
+            <figcaption class="photo-caption" data-i18n="slipper_desc">※ 숙소 안에서는 신발과 슬리퍼를 꼭 벗어 주세요.</figcaption>
+          </figure>
+        </article>
+
+        <article class="card" style="margin-bottom: 0;">
+          <h3 class="sub-title" style="font-size: 18px;" data-i18n="wipe_title">물티슈 변기 투입 금지</h3>
+          <figure class="photo-figure">
+            <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+              <img src="assets/manual-rule-no-wet-wipes.jpg" alt="변기에 물티슈를 넣지 말라는 빨간 금지 표시 사진 두 장" data-i18n-alt="alt_wipe">
+            </button>
+            <figcaption class="photo-caption" data-i18n="wipe_desc">※ 물티슈는 변기에 버리지 말고 휴지통에 버려 주세요.</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <!-- 핵심 금지 사항 & 외출 점검 -->
+      <div class="rules-grid">
+        <div class="rule-tile">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="7" y1="13" x2="17" y2="13"></line>
+          </svg>
+          <div>
+            <h3 class="rule-title" data-i18n="rule_smoke_title">금연 (실내 및 숙소 인근)</h3>
+            <p class="rule-desc" data-i18n="rule_smoke_desc">실내와 숙소 근처에서 흡연은 엄격히 금지됩니다. ※ 위반 시 서울시에서 과태료를 부과할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="rule-tile">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <path d="M9.5 15.5c.8-1 4.2-1 5 0"></path>
+            <circle cx="9.5" cy="10.5" r="0.8" fill="currentColor"></circle>
+            <circle cx="14.5" cy="10.5" r="0.8" fill="currentColor"></circle>
+          </svg>
+          <div>
+            <h3 class="rule-title" data-i18n="rule_pet_title">반려동물 동반 금지</h3>
+            <p class="rule-desc" data-i18n="rule_pet_desc">반려동물은 동반할 수 없습니다.</p>
+          </div>
+        </div>
+
+        <div class="rule-tile">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <path d="M11 8v8M8 10v4M16 9v6"></path>
+          </svg>
+          <div>
+            <h3 class="rule-title" data-i18n="rule_party_title">파티 및 큰 소음 금지</h3>
+            <p class="rule-desc" data-i18n="rule_party_desc">파티와 큰 소음은 엄격히 금지됩니다. 이웃을 배려해 조용히 머물러 주세요.</p>
+          </div>
+        </div>
+
+        <div class="rule-tile">
+          <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div>
+            <h3 class="rule-title" data-i18n="rule_lock_title">외출 시 잠금 및 전원 끄기</h3>
+            <p class="rule-desc" data-i18n="rule_lock_desc">외출 전 문과 창문을 닫아 잠그고 인덕션·에어컨 등 모든 가전 전원을 꺼 주세요. (겨울철 보일러는 20°C 유지)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 시설·비품 파손 금지 -->
+      <article class="card" style="margin-top: 14px; margin-bottom: 0;">
+        <h3 class="sub-title" style="font-size: 18px;" data-i18n="damage_title">시설·비품 파손 금지</h3>
+        <figure class="photo-figure" style="margin-bottom: 10px;">
+          <button type="button" class="photo-trigger" data-lightbox data-i18n-aria="zoom_aria" aria-label="사진 크게 보기">
+            <img src="assets/manual-rule-no-damage.jpg" alt="담배꽁초, 침구 오염, 벽지 흠집, 컵 파손 등 금지 사례 사진에 빨간 X 표시" data-i18n-alt="alt_damage">
+          </button>
+          <figcaption class="photo-caption" data-i18n="cap_damage">담배, 침구·벽지 오염, 비품 파손 주의 사례</figcaption>
+        </figure>
+        <p class="step-desc" style="margin-top: 0;" data-i18n="damage_desc">숙소 내 시설이나 비품을 파손하지 마세요. 파손이 발생하면 호스트가 Airbnb를 통해 손해배상을 청구할 수 있습니다.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">Moonlight Stay</p>
+    <p class="footer-copy" data-i18n="footer_copy">© 2026 Moonlight Stay · 서울특별시 용산구 서계동</p>
+    <p class="footer-copy" data-i18n="footer_image_copyright">본 페이지에 사용된 이미지의 저작권은 Chloe에게 있습니다. © 2026 Chloe. All rights reserved.</p>
+  </footer>
+
+  <!-- Back to contents button -->
+  <a href="#toc" id="back-to-toc" class="back-to-toc" data-i18n="btn_back_toc" data-i18n-aria="aria_back_toc" aria-label="목차로 이동">목차 ↑</a>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Lightbox Modal (O-03) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-top">
+      <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+      <div class="lightbox-actions">
+        <button type="button" id="lightbox-zoom" class="btn-outline" aria-pressed="false" data-i18n="lb_zoom_in">확대</button>
+        <button type="button" id="lightbox-close" class="btn-outline" data-i18n="lb_close">닫기</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <img id="lightbox-img" alt="">
+    </div>
+    <div class="lightbox-bottom">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <div class="lightbox-nav">
+        <button type="button" id="lightbox-prev" class="btn-outline" data-i18n="lb_prev">이전</button>
+        <button type="button" id="lightbox-next" class="btn-outline" data-i18n="lb_next">다음</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
